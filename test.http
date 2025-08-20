@@ -1,0 +1,18 @@
+@baseurl=http://localhost:4004
+###
+POST {{baseurl}}/odata/v4/EMP
+
+
+
+####
+GET {{baseurl}}/EMPservice/oldEmployeeCleanUp
+
+
+
+####
+POST https://eec66c36trial-dev-employee-srv.cfapps.us10-001.hana.ondemand.com/EMPservice/uploadData
+Content-Type: application/json
+
+{
+    "csv":"EMPLOYEE_ID,FIRST_NAME,LAST_NAME,EMAIL,DATE_OF_BIRTH,EMPLOYEE_STATUS_ID,STATUS_CHANGED_DATE,DEGREE,UNIVERSITY,GRADUATION_YEAR\n1224,Breakingbad,Sharma,asdasdsad,1/19/99,3,10/10/22,aktu,btech,2011"
+}

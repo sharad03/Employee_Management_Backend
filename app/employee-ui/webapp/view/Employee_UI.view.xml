@@ -1,0 +1,114 @@
+
+<mvc:View controllerName="employeeui.controller.Employee_UI"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m" 
+    xmlns:layout="sap.ui.layout"
+    xmlns:u="sap.ui.unified"
+    xmlns:core="sap.ui.core"
+    xmlns:form="sap.ui.layout.form">
+    <Page id="page">
+    <VBox id="Vbox1" class="sapUiSmallMargin">
+    <HBox id="hboxt" justifyContent="Center">
+    <Title id="title1" text="Employee Details Management" textAlign="Center" level="H2" class="title sapUiTinyMarginBottom sapUiTinyMarginTop" ></Title>
+    </HBox>
+    <Panel id="filterPanel" visible="false">
+   
+<HBox justifyContent="Center">
+<VBox >
+<Label id="label1" text="Employee ID" class="sapUiMediumMarginEnd"/>
+<Input width="300px" id="fEmpId" placeholder="Enter Employee Id" class="sapUiMediumMarginEnd" />
+
+<Label id="label2" text="First Name" class="sapUiMediumMarginEnd"/>
+<Input width="300px" id="fFirstName" placeholder="Enter First Name" class="sapUiMediumMarginEnd"/>
+</VBox>
+<VBox >
+<Label id="label3" text="Last Name" class="sapUiTinyMarginEnd"/>
+<Input width="300px" id="fLastName" placeholder="Enter Last Name" class="sapUiTinyMarginEnd"/>
+
+<Label id="label9" text="Date Of Birth" class="sapUiTinyMarginEnd"/>
+<DatePicker width="300px" id="fDOB" valueFormat="yyyy-MM-dd" displayFormat="yyyy-MM-dd" placeholder="Select Date Of Birth" class="sapUiTinyMarginEnd"/>
+</VBox>
+<VBox >
+<Label id="label4" text="Email" class="sapUiTinyMarginEnd"/>
+<Input width="300px" id="fEmail" placeholder="Enter Email" class="sapUiTinyMarginEnd"/>
+
+
+<Label id="label5" text="Employee Status" class="sapUiTinyMarginEnd"/>
+<Input width="300px" id="fStatusName" placeholder="Enter Status Name" class="sapUiTinyMarginEnd"/>
+</VBox>
+<VBox>
+<Label id="label10" text="Status Date" class="sapUiTinyMarginEnd"/>
+<DatePicker width="300px" id="fStatus" valueFormat="yyyy-MM-dd" displayFormat="yyyy-MM-dd" placeholder="Select Status Date" class="sapUiTinyMarginEnd"/>
+
+<Label id="label6" text="Degree" class="sapUiTinyMarginEnd"/>
+<Input width="300px" id="fDegree" placeholder="Enter Degree" class="sapUiTinyMarginEnd"/>
+</VBox>
+<VBox >
+<Label id="label7" text="University" class="sapUiTinyMarginEnd"/>
+<Input width="300px" id="fUniversity" placeholder="Enter University" class="sapUiTinyMarginEnd"/>
+
+<Label id="label8" text="Graduation Year" class="sapUiTinyMarginEnd"/>
+<Input width="300px" id="fGradYear" placeholder="Enter Year(e.g. 2025)" class="sapUiTinyMarginEnd"/>
+</VBox>
+</HBox>
+
+<Label text="" id="labelbtn"/>
+<HBox id="Hboxbtn" justifyContent="Center">
+     <Button id="button" icon="sap-icon://search"  width="200px" text="Search" type="Emphasized" press="handleSearch"/>
+</HBox>
+
+ </Panel>
+
+    <HBox id="Hbox" justifyContent="Center" class="sapUiSmallMarginTop">
+    <Button class="sapUiSmallMarginEnd" id="filterbtn" icon="sap-icon://filter" type="Attention" width="150px" text="Apply Filter" press="handleFilter"></Button>
+    <Button class="sapUiSmallMarginEnd" id="button1" icon="sap-icon://refresh" width="150px" text="Reset" type="Default" press="handleReset"/>
+    <Button class="sapUiSmallMarginEnd" id="button3" icon="sap-icon://download" width="150px" text="Download Data" type="Transparent" press="ExportEmployeeData"/>
+    <Button class="sapUiSmallMarginEnd" id="button2" icon="sap-icon://download" width="150px" text="Download Template" type="Transparent" press="ExportTemplate"/>
+    <u:FileUploader class="sapUiSmallMarginEnd" id="fileUploader" icon="sap-icon://upload" iconOnly="false" width="300px" fileType="xlsx,xls" uploadOnChange="false" placeholder="Upload File"></u:FileUploader>
+    <Button id="Upload" icon="sap-icon://upload" width="150px" type="Accept" text="Upload Data" press="handleFileUpload"/>
+    
+    </HBox>
+    </VBox>
+
+    <VBox class="sapUiSmallMarginTop">
+    <ScrollContainer vertical="true" height="auto" >
+    <Table id="EmpTable" items="{path:'/View'}" inset="false" class="sapUiResponsiveMargin">
+    <headerToolbar>
+    <Toolbar >
+    <Title text="Employee Data" class="titleE" width="100%" textAlign="Center"/>
+    </Toolbar>
+    </headerToolbar>
+    <columns>
+    <Column ><Text text="Employee ID"/></Column>
+    <Column ><Text text="First Name"/></Column>
+    <Column ><Text text="Last Name"/></Column>
+    <Column ><Text text="Email"/></Column>
+    <Column ><Text text="Date of Birth"/></Column>
+    <Column ><Text text="Degree"/></Column>
+    <Column ><Text text="University"/></Column>
+    <Column ><Text text="Graduation Year"/></Column>
+    <Column ><Text text="Employee Status"/></Column>
+    <Column ><Text text="Status Changed Date"/></Column>
+    
+    </columns>
+    <items>
+    <ColumnListItem >
+    <cells>
+    <Text text="{EMPLOYEE_ID}" />
+    <Text text="{FIRST_NAME}" />
+    <Text text="{LAST_NAME}" />
+    <Text text="{EMAIL}" />
+    <Text text="{DATE_OF_BIRTH}" />
+    <Text text="{DEGREE}" />
+    <Text text="{UNIVERSITY}" />
+    <Text text="{GRADUATION_YEAR}" />
+    <Text text="{EMP_STATUS_NAME}" />
+    <Text text="{STATUS_CHANGED_DATE}" />
+    </cells>
+    </ColumnListItem>
+    </items>
+    </Table>
+    </ScrollContainer>
+    </VBox>
+    </Page>
+</mvc:View>
